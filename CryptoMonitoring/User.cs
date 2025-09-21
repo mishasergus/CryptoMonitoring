@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CryptoMonitoring
+{
+    internal class User
+    {
+        public string username { get; set; }
+        public string email { get; set; }
+        public string password { get; set; }
+        public float balance { get; set; }
+        public List<Crypto> portfolio { get; set; }
+        public User(string username, string email, string password)
+        {
+            this.username = username;
+            this.email = email;
+            this.password = password;
+            this.balance = 0.0f;
+            portfolio = new List<Crypto>();
+        }
+
+        ~User(){}
+    }
+}
