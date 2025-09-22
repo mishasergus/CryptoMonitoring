@@ -11,15 +11,21 @@ namespace CryptoMonitoring
     {
         public static async Task<bool> IsValidHttpUrlAsync(string name)
         {
+
             try
             {
                 using (var client = new HttpClient())
                 {
                     DateTime todayUtc = DateTime.UtcNow.Date;
                     long startTime = new DateTimeOffset(todayUtc).ToUnixTimeMilliseconds();
-                    var request = new HttpRequestMessage(HttpMethod.Head, $"https://api.binance.com/api/v3/klines?symbol=" + name.ToUpper() + $"USDT&interval=1m&startTime={startTime}&limit=1000");
-                    var response = await client.SendAsync(request);
-                    return response.IsSuccessStatusCode;
+                    var response = await client.GetAsync($"https://api.binance.com/api/v3/klines?symbol=" + name.ToUpper() + $"USDT&interval=1m&startTime={startTime}&limit=1000");
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        return false;
+                    }
+                    var content = await response.Content.ReadAsStringAsync();
+                    return true;
                 }
             }
 
@@ -38,6 +44,7 @@ namespace CryptoMonitoring
                 {
                     var uri = new Uri("wss://stream.binance.com:9443/ws/"+ name.ToLower() +"usdt@trade");
                     await ws.ConnectAsync(uri, CancellationToken.None);
+
                     return true;
                 }
             }

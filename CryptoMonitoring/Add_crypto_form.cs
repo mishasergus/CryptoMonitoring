@@ -12,20 +12,34 @@ namespace CryptoMonitoring
 {
     public partial class Add_crypto_form : Form
     {
-        public Add_crypto_form()
+        cryptoUC СryptoUC;
+        public Add_crypto_form(cryptoUC СryptoUC)
         {
+            this.СryptoUC = СryptoUC;
             InitializeComponent();
         }
 
         private async void button_submit_Click(object sender, EventArgs e)
         {
+            foreach (Crypto crypto in Program.users[Program.currentUserIndex].cryptos)
+            {
+                if (crypto.name == textbox_indificaton.Text.ToUpper())
+                {
+                    MessageBox.Show("You already have this crypto", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+            }
             string cryptoName = textbox_indificaton.Text;
 
             bool isValid1 = await UrlChecker.IsValidHttpUrlAsync(cryptoName);
             bool isValid2 = await UrlChecker.IsValidWebSocketUrlAsync(cryptoName);
             if (isValid1 && isValid2)
             {
-                MessageBox.Show("Yeah?", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Crypto crypto = new Crypto(cryptoName.ToUpper(), 0);
+                Program.users[Program.currentUserIndex].cryptos.Add(crypto);
+                Program.SerialazeUsers();
+                СryptoUC.AddCryptoButton(cryptoName);
+                this.Close();
             }
             else
             {

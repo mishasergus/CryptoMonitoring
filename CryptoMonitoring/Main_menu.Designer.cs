@@ -31,7 +31,7 @@
             logo = new Button();
             balance = new Label();
             button1 = new Button();
-            panel1 = new Panel();
+            crypto_list_panel = new Panel();
             SuspendLayout();
             // 
             // logo
@@ -74,12 +74,12 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
-            // panel1
+            // crypto_list_panel
             // 
-            panel1.Location = new Point(12, 199);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(945, 284);
-            panel1.TabIndex = 6;
+            crypto_list_panel.Location = new Point(12, 199);
+            crypto_list_panel.Name = "crypto_list_panel";
+            crypto_list_panel.Size = new Size(945, 284);
+            crypto_list_panel.TabIndex = 6;
             // 
             // Main_menu
             // 
@@ -87,7 +87,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(969, 495);
-            Controls.Add(panel1);
+            Controls.Add(crypto_list_panel);
             Controls.Add(button1);
             Controls.Add(balance);
             Controls.Add(logo);
@@ -103,6 +103,6 @@
         private Button logo;
         private Label balance;
         private Button button1;
-        private Panel panel1;
+        private Panel crypto_list_panel;
     }
 }

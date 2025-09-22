@@ -12,9 +12,16 @@ namespace CryptoMonitoring
 {
     public partial class Main_menu : Form
     {
+        cryptoUC СryptoUC;
         public Main_menu()
         {
             InitializeComponent();
+            СryptoUC = new cryptoUC();
+            crypto_list_panel.Controls.Add(СryptoUC);
+            foreach(Crypto crypto in Program.users[Program.currentUserIndex].cryptos)
+            {
+                СryptoUC.AddCryptoButton(crypto.name);
+            }
         }
 
         private void Main_menu_Load(object sender, EventArgs e)
@@ -24,7 +31,7 @@ namespace CryptoMonitoring
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Add_crypto_form add_Crypto_Form = new Add_crypto_form();
+            Add_crypto_form add_Crypto_Form = new Add_crypto_form(СryptoUC);
             add_Crypto_Form.Show();
         }
     }

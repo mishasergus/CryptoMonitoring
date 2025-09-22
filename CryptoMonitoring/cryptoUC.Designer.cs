@@ -36,7 +36,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             Name = "cryptoUC";
-            Size = new Size(1103, 164);
+            Size = new Size(1103, 688);
+            Load += cryptoUC_Load;
             ResumeLayout(false);
         }
 
