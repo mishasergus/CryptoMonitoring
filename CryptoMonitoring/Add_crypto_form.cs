@@ -17,8 +17,20 @@ namespace CryptoMonitoring
             InitializeComponent();
         }
 
-        private void button_submit_Click(object sender, EventArgs e)
+        private async void button_submit_Click(object sender, EventArgs e)
         {
+            string cryptoName = textbox_indificaton.Text;
+
+            bool isValid1 = await UrlChecker.IsValidHttpUrlAsync(cryptoName);
+            bool isValid2 = await UrlChecker.IsValidWebSocketUrlAsync(cryptoName);
+            if (isValid1 && isValid2)
+            {
+                MessageBox.Show("Yeah?", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                MessageBox.Show("Wrong name", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
     }

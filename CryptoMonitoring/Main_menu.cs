@@ -21,5 +21,11 @@ namespace CryptoMonitoring
         {
             balance.Text = $"{Program.users[Program.currentUserIndex].balance} $";
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Add_crypto_form add_Crypto_Form = new Add_crypto_form();
+            add_Crypto_Form.Show();
+        }
     }
 }
