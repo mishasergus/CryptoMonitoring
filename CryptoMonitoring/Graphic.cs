@@ -43,9 +43,13 @@ namespace CryptoMonitoring
         // Таблиця з торгами
         private DataGridView tradesTable;
 
-        public Graphic()
+        private string cryptoName;
+
+        public Graphic(string cryptoName)
         {
             InitializeComponent();
+
+            this.cryptoName = cryptoName;
 
             // ------------------ РОЗДІЛЕНЕ ВІКНО ------------------
             // Робимо SplitContainer, щоб зліва був графік, а справа таблиця
@@ -125,7 +129,7 @@ namespace CryptoMonitoring
                                                                                    //з 1 січня 1970 року
 
             // URL до Binance API, беремо максимум 1000 свічок, бо вони обмежують
-            string url = $"https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime={startTime}&limit=1000";
+            string url = $"https://api.binance.com/api/v3/klines?symbol="+ cryptoName.ToUpper() + $"USDT&interval=1m&startTime={startTime}&limit=1000";
             //"https://api.binance.com/api/v3/klines" — це базова адреса для отримання свічок
             //          (торгових даних за певний інтервал) з Binance API.
             //? — цей символ відокремлює базову адресу від параметрів запиту.
@@ -182,7 +186,7 @@ namespace CryptoMonitoring
         {
             using (var ws = new ClientWebSocket())//встановлює з'єднання з веб-сокетом
             {
-                Uri uri = new Uri("wss://stream.binance.com:9443/ws/btcusdt@trade");//URL веб-сокета Binance
+                Uri uri = new Uri("wss://stream.binance.com:9443/ws/"+ cryptoName.ToLower() + "usdt@trade");//URL веб-сокета Binance
                                                                                     //wss:// — це протокол WebSocket Secure,
                                                                                     //який забезпечує захищене з'єднання
                                                                                     //stream.binance.com:9443 — це доменне ім'я
@@ -260,7 +264,9 @@ namespace CryptoMonitoring
             }
         }
 
-        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
+
+
+        private void Graphic_Load(object sender, EventArgs e)
         {
 
         }

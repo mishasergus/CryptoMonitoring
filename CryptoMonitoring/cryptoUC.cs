@@ -46,7 +46,8 @@ namespace CryptoMonitoring
         {
 
             Button clickedButton = (Button)sender;
-            MessageBox.Show($"Натиснуто кнопку: {clickedButton.Text}");
+            Crypto_menu crypto_Menu = new Crypto_menu(clickedButton.Text);
+            crypto_Menu.Show();
         }
     }
 }
