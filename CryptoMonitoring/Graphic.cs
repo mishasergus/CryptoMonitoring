@@ -160,11 +160,11 @@ namespace CryptoMonitoring
                                                                         //елементів масиву JSON
             {
                 // Парсимо всі числа і округляємо до одного знака після коми
-                double open = Math.Round(double.Parse(candle[1].GetString(), CultureInfo.InvariantCulture), 1);
-                double high = Math.Round(double.Parse(candle[2].GetString(), CultureInfo.InvariantCulture), 1);
-                double low = Math.Round(double.Parse(candle[3].GetString(), CultureInfo.InvariantCulture), 1);
-                double close = Math.Round(double.Parse(candle[4].GetString(), CultureInfo.InvariantCulture), 1);
-                double volume = Math.Round(double.Parse(candle[5].GetString(), CultureInfo.InvariantCulture), 1);
+                double open = Math.Round(double.Parse(candle[1].GetString(), CultureInfo.InvariantCulture), 3);
+                double high = Math.Round(double.Parse(candle[2].GetString(), CultureInfo.InvariantCulture), 3);
+                double low = Math.Round(double.Parse(candle[3].GetString(), CultureInfo.InvariantCulture), 3);
+                double close = Math.Round(double.Parse(candle[4].GetString(), CultureInfo.InvariantCulture), 3);
+                double volume = Math.Round(double.Parse(candle[5].GetString(), CultureInfo.InvariantCulture), 3);
 
                 // ------------------ ГРАФІК ------------------
                 prices.Add(close);
@@ -176,8 +176,8 @@ namespace CryptoMonitoring
                 //перетворюємо Unix час в мілісекундах в DateTime
 
                 // Додаємо рядок зверху (нові свічки будуть вгорі)
-                tradesTable.Rows.Insert(0, openTime.ToString("HH:mm"), open.ToString("F1"), high.ToString("F1"),
-                    low.ToString("F1"), close.ToString("F1"), volume.ToString("F1"));//1 знак після коми
+                tradesTable.Rows.Insert(0, openTime.ToString("HH:mm"), open.ToString("F3"), high.ToString("F3"),
+                    low.ToString("F3"), close.ToString("F3"), volume.ToString("F3"));//1 знак після коми
             }
         }
 
@@ -220,7 +220,7 @@ namespace CryptoMonitoring
                                 string priceStr = root.GetProperty("p").GetString();
                                 string volStr = root.GetProperty("q").GetString();
 
-                                double price = Math.Round(double.Parse(priceStr, CultureInfo.InvariantCulture), 1);
+                                double price = Math.Round(double.Parse(priceStr, CultureInfo.InvariantCulture), 3);
                                 double volume = double.Parse(volStr, CultureInfo.InvariantCulture);
                                 volume_sum += volume;
                                 if (minPrice == 0.0 || price < minPrice) minPrice = price;
@@ -240,8 +240,8 @@ namespace CryptoMonitoring
 
                                         // ------------------ ТАБЛИЦЯ ------------------
                                         tradesTable.Rows.Insert(0, DateTime.Now.ToString("HH:mm:ss"),
-                                            openPrice.ToString("F1"), maxPrice.ToString("F1"), minPrice.ToString("F1"),
-                                            closePrice.ToString("F1"), volume_sum.ToString("F1"));
+                                            openPrice.ToString("F3"), maxPrice.ToString("F3"), minPrice.ToString("F3"),
+                                            closePrice.ToString("F3"), volume_sum.ToString("F3"));
 
                                         if (tradesTable.Rows.Count > 1000)
                                             tradesTable.Rows.RemoveAt(tradesTable.Rows.Count - 1);
